@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>National Player Club — Collect Your Bartenders</title>
+<meta name="description" content="National Player Club turns bartenders into collectible trading cards. Build your bar's full roster, approve the photo release, and collect them all.">
+<style>
+:root{--gold:#c9a45c;--tan:#d8c49a;--cream:#f2ede4;--muted:#aaa091;--bg:#0a0a0b;--panel:#141311;--line:#3a3325}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--cream);font-family:Georgia,serif}
+a{color:var(--gold)}
+header{position:sticky;top:0;z-index:20;background:rgba(10,10,11,.96);border-bottom:1px solid var(--line);padding:12px 16px}
+.nav{max-width:1120px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.brand{font-family:Arial,sans-serif;font-weight:bold;letter-spacing:2px;font-size:15px}
+.brand span{color:var(--gold)}
+nav{display:flex;gap:8px;flex-wrap:wrap;font-family:Arial,sans-serif}
+nav a{color:var(--cream);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:8px 13px;font-size:13px}
+nav a:hover,nav a.active{border-color:var(--gold);color:var(--gold)}
+section{max-width:1120px;margin:auto;padding:48px 20px}
+.hero{text-align:center;padding-top:34px}
+.hero img{width:min(330px,82vw);display:block;margin:0 auto 8px}
+.eyebrow{color:var(--gold);letter-spacing:4px;font-family:Arial,sans-serif;font-size:13px;text-transform:uppercase}
+h1{font-size:clamp(38px,7vw,72px);line-height:1.02;margin:12px auto;max-width:900px}
+h2{font-size:clamp(30px,5vw,46px);margin:8px 0 12px}
+h3{font-family:Arial,sans-serif;letter-spacing:1px}
+.lede{font-size:20px;line-height:1.6;color:#ddd4c3;max-width:780px;margin:16px auto}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-block;background:var(--gold);color:#111;text-decoration:none;font-family:Arial,sans-serif;font-weight:bold;border-radius:9px;padding:14px 20px;border:1px solid var(--gold);cursor:pointer;font-size:15px}
+.btn.alt{background:transparent;color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+.tile,.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px}
+.tile p,.panel p{color:#d8d0bf;line-height:1.6}
+.num{font-family:Arial,sans-serif;color:var(--gold);font-size:13px;letter-spacing:3px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+label{display:block;font-size:12px;letter-spacing:2px;color:var(--muted);margin:14px 0 5px;font-family:Arial,sans-serif;text-transform:uppercase}
+input,select,textarea{width:100%;padding:11px;border-radius:8px;border:1px solid #444;background:#0f0e0c;color:var(--cream);font-size:16px;font-family:Arial,sans-serif}
+textarea{min-height:76px;resize:vertical}
+.row{display:flex;gap:10px}.row>div{flex:1;min-width:0}
+button{width:100%;margin-top:14px;padding:13px;border:0;border-radius:9px;background:var(--gold);color:#111;font-weight:bold;font-size:15px;cursor:pointer;font-family:Arial,sans-serif}
+button.alt{background:transparent;color:var(--gold);border:1px solid var(--gold)}
+button.danger{background:transparent;color:#e0a49a;border:1px solid #7a453d}
+button:disabled{opacity:.45;cursor:not-allowed}
+.note{font-size:13px;color:var(--muted);line-height:1.55;font-family:Arial,sans-serif}
+.contract{max-height:430px;overflow:auto;background:#0f0e0c;border:1px solid var(--line);border-radius:10px;padding:18px;line-height:1.6;color:#e5ddcc}
+.contract h3{margin-top:0;color:var(--gold)}
+.check{display:flex;gap:10px;align-items:flex-start;margin-top:18px;font-family:Arial,sans-serif;line-height:1.5}
+.check input{width:22px;height:22px;flex:0 0 auto;margin-top:1px;accent-color:var(--gold)}
+#sigpad{width:100%;height:170px;background:#f7f1e3;border:2px dashed var(--gold);border-radius:10px;touch-action:none;display:block}
+.rosterbar{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.rosterbar button{width:auto;margin:0;padding:9px 13px;font-size:13px;background:#211d16;color:var(--cream);border:1px solid var(--line)}
+.rosterbar button.selected{background:var(--gold);color:#111;border-color:var(--gold)}
+.cards{display:flex;gap:18px;flex-wrap:wrap;justify-content:center}
+.card{width:min(330px,92vw);height:450px;background:var(--gold);border-radius:22px;padding:14px;flex:0 0 auto}
+.inner{background:var(--bg);border-radius:16px;height:100%;padding:16px;border:1px solid #6b5836;position:relative;overflow:hidden}
+.photo{width:100%;height:178px;object-fit:cover;object-position:center 30%;border:1px solid var(--gold);background:#222}
+.badge{position:absolute;top:24px;right:24px;background:var(--gold);color:#111;font-family:Arial,sans-serif;font-weight:bold;padding:5px 12px;border-radius:8px}
+.name{font-family:Arial,sans-serif;font-size:27px;font-weight:bold;margin:12px 0 2px;overflow-wrap:anywhere}
+.sub{color:var(--gold);font-family:Arial,sans-serif;font-size:13px;font-weight:bold}.sub span{color:var(--cream);float:right}
+hr{border:0;border-top:1px solid #6b5836;margin:12px 0}
+.lab{font-family:Arial,sans-serif;font-size:11px;letter-spacing:2px;color:var(--muted)}
+.drink{display:flex;justify-content:space-between;gap:12px;font-size:19px;margin-top:10px}.drink b{color:var(--gold);font-family:Arial,sans-serif}
+.flavor{color:var(--muted);font-size:13px;font-family:Arial,sans-serif;margin-top:2px}
+.foot{position:absolute;left:16px;right:16px;bottom:14px;border-top:1px solid #6b5836;padding-top:9px;font-family:Arial,sans-serif;font-size:12px;color:var(--muted)}
+.foot b{float:right;color:var(--gold);font-size:16px}
+.back{text-align:center}.back img{width:86%;display:block;margin:26px auto 8px}.back .lab{margin-top:16px}
+.status{min-height:22px;color:var(--tan);font-family:Arial,sans-serif;font-size:14px;line-height:1.5}
+footer{border-top:1px solid var(--line);text-align:center;padding:30px 20px;color:var(--muted);font-family:Arial,sans-serif}
+@media(max-width:820px){.grid,.split{grid-template-columns:1fr}section{padding:38px 16px}.row{flex-direction:column;gap:0}}
+</style>
+</head>
+<body>
+<header>
+  <div class="nav">
+    <div class="brand">NATIONAL <span>PLAYER CLUB</span></div>
+    <nav aria-label="Main navigation">
+      <a href="#home" data-nav="home">Home</a>
+      <a href="#release" data-nav="release">Photo Release</a>
+      <a href="#builder" data-nav="builder">Create Your Cards</a>
+    </nav>
+  </div>
+</header>
+
+<section id="home" class="hero">
+  <img src="logo.jpg" alt="National Player Club Nashville emblem">
+  <div class="eyebrow">Est. 2026 · Series 1</div>
+  <h1>Your bartenders. Their cards. Collect them all.</h1>
+  <p class="lede">National Player Club turns the people behind the bar into collectible trading cards — photo on the front, their two signature pours as attacks, and the club emblem on every back. A bartender who works two bars gets a different card at each one, so the chase follows the person.</p>
+  <div class="cta">
+    <a class="btn" href="#builder">Build a bar roster</a>
+    <a class="btn alt" href="#release">Bartender photo release</a>
+  </div>
+  <div class="grid">
+    <div class="tile"><div class="num">STEP 1</div><h3>Approve the release</h3><p>Each bartender reads the plain-language photo and likeness release, fills in their card info, and approves it — typed name, checkbox, and an optional drawn signature.</p></div>
+    <div class="tile"><div class="num">STEP 2</div><h3>Build the full stack</h3><p>The bar builds its whole staff roster in one place: photos, roles, Est. years, card numbers, rarity, and two signature drinks per bartender.</p></div>
+    <div class="tile"><div class="num">STEP 3</div><h3>Send one file</h3><p>Download one roster file with every card and photo inside it, then email it in. Keep the file — reordering is just loading it back up. No accounts, no database.</p></div>
+  </div>
+</section>
+
+<section id="release">
+  <div class="eyebrow">For bartenders</div>
+  <h2>Photo &amp; likeness release</h2>
+  <p class="lede" style="margin-left:0">One form per bartender, per bar. Fill this in, read the contract, approve it, then download your signed copy and email it to the club.</p>
+  <div class="split">
+    <form class="panel" id="releaseForm">
+      <h3>Your card info</h3>
+      <label for="rName">Name on card</label><input id="rName" autocomplete="name" placeholder="e.g. Eric Simmons">
+      <label for="rBar">Bar</label><input id="rBar" placeholder="e.g. The Rusty Nail">
+      <div class="row">
+        <div><label for="rRole">Role</label><input id="rRole" value="Bartender"></div>
+        <div><label for="rEst">Est. year</label><input id="rEst" inputmode="numeric" placeholder="Year you started"></div>
+      </div>
+      <label for="rDrink1">Signature drink #1</label><input id="rDrink1">
+      <label for="rDrink2">Signature drink #2</label><input id="rDrink2">
+      <label for="rArrangement">Free packs / cut / other arrangement</label><input id="rArrangement" value="none">
+      <label for="rContact">Phone or email for proofs / questions</label><input id="rContact" autocomplete="email">
+      <div class="row">
+        <div><label for="rPrinted">Printed name (type to sign)</label><input id="rPrinted" autocomplete="name"></div>
+        <div><label for="rDate">Date</label><input id="rDate" type="date"></div>
+      </div>
+      <label>Draw your signature (optional)</label>
+      <canvas id="sigpad" width="700" height="340" aria-label="Signature pad"></canvas>
+      <button type="button" class="alt" id="clearSig">Clear signature</button>
+      <div class="check"><input type="checkbox" id="rApprove"><span>I have read the contract on this page and I approve it. Typing my printed name and checking this box is my approval, with or without a drawn signature.</span></div>
+      <button type="button" id="downloadRelease">Download my signed copy (.json)</button>
+      <button type="button" class="alt" id="emailRelease">Email my signed copy to the club</button>
+      <p class="note">Your signed copy is one file holding your info, approval time, contract version, and drawn signature if you added one. Browsers can't attach files to email automatically, so download the file first, then attach it to the email before sending.</p>
+      <p class="status" id="releaseStatus" aria-live="polite"></p>
+    </form>
+    <div class="panel">
+      <div class="contract" id="contractText">
+        <h3>National Player Club — Bartender Photo &amp; Likeness Release</h3>
+        <p><em>One form per bartender, per bar. Keep a signed copy.</em></p>
+        <p>I give Eric Simmons / National Player Club permission to use the photo I provide, along with my name, bar, role, Est. year, and signature drinks listed in this form, to:</p>
+        <ol>
+          <li>Design, print, and sell collectible trading cards featuring me, including in multi-card packs sold at bars and through National Player Club channels;</li>
+          <li>Show my card in promotion for the cards — social media, the National Player Club website, in-bar displays, and pack packaging;</li>
+          <li>Crop, resize, and lightly edit my photo for card layout (no edits that change how I look or put me in a false situation).</li>
+        </ol>
+        <h3>Terms</h3>
+        <p><strong>Payment:</strong> I understand I am not being paid for this permission unless a separate written agreement says otherwise. Any free packs, cut, or other arrangement is whatever I entered in the arrangement field on this form.</p>
+        <p><strong>How long:</strong> This permission covers cards printed while it is in effect. I can revoke it in writing (email is fine) at any time; revocation stops <em>future</em> printings, but cards already printed or sold stay out there.</p>
+        <p><strong>One bar, one card:</strong> This form covers my card for the bar named in this form. A card at another bar needs its own form.</p>
+        <p><strong>My photo:</strong> The photo I provide is mine to share, and I am over 18.</p>
+        <p><strong>No endorsement games:</strong> My card does not mean I endorse any product beyond the bar and drinks listed in this form.</p>
+        <p class="note">Contract version NPC-RELEASE-2026-12-26-v1. Plain-language model contract prepared for National Player Club.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="builder">
+  <div class="eyebrow">For bars</div>
+  <h2>Create your cards</h2>
+  <p class="lede" style="margin-left:0">Build the whole staff stack, not one bartender at a time. Add everyone, click a name to edit their card, then download one roster file for the order.</p>
+  <div class="split">
+    <form class="panel" id="builderForm">
+      <h3>Staff roster</h3>
+      <div class="rosterbar" id="rosterList"></div>
+      <div class="row">
+        <div><button type="button" class="alt" id="addBartender">+ Add bartender</button></div>
+        <div><button type="button" class="danger" id="removeBartender">Remove selected</button></div>
+      </div>
+      <label for="name">Name on card</label><input id="name">
+      <div class="row">
+        <div><label for="role">Role</label><input id="role"></div>
+        <div><label for="est">Est. year</label><input id="est" inputmode="numeric"></div>
+      </div>
+      <label for="bar">Bar</label><input id="bar">
+      <div class="row">
+        <div><label for="num">Card no.</label><input id="num"></div>
+        <div><label for="rarity">Rarity</label><select id="rarity"><option>ROOKIE CARD</option><option>COMMON</option><option>LEGEND</option><option>HOLOGRAPHIC</option></select></div>
+      </div>
+      <label for="d1">Signature drink #1</label><input id="d1">
+      <div class="row">
+        <div><label for="p1">Power</label><input id="p1" type="number" min="0" max="999"></div>
+        <div><label for="f1">Flavor line</label><input id="f1"></div>
+      </div>
+      <label for="d2">Signature drink #2</label><input id="d2">
+      <div class="row">
+        <div><label for="p2">Power</label><input id="p2" type="number" min="0" max="999"></div>
+        <div><label for="f2">Flavor line</label><input id="f2"></div>
+      </div>
+      <label for="photo">Bartender photo</label><input id="photo" type="file" accept="image/*">
+      <button type="button" id="saveRoster">Download roster file (.json)</button>
+      <label for="loadRoster">Reorder? Load your roster file</label><input id="loadRoster" type="file" accept=".json,application/json">
+      <button type="button" class="alt" id="orderRoster">Email roster order to the club</button>
+      <p class="note">The roster file holds every bartender's info and photo in one file. Keep it. Reordering is just loading it back in. Nothing is stored on a server. Browsers can't attach files to email automatically, so download the roster first, then attach it before sending.</p>
+      <p class="status" id="builderStatus" aria-live="polite"></p>
+    </form>
+    <div>
+      <div class="cards">
+        <div class="card"><div class="inner">
+          <img class="photo" id="cphoto" src="eric.jpg" alt="Bartender card photo preview"><div class="badge" id="cnum">001</div>
+          <div class="name" id="cname"></div>
+          <div class="sub"><span id="cest"></span><span id="csub" style="float:none;color:var(--gold)"></span></div>
+          <hr><div class="lab">SIGNATURE POURS</div>
+          <div class="drink"><span id="cd1"></span><b id="cp1"></b></div><div class="flavor" id="cf1"></div>
+          <div class="drink"><span id="cd2"></span><b id="cp2"></b></div><div class="flavor" id="cf2"></div>
+          <div class="foot"><span id="cfoot"></span><b>2027</b></div>
+        </div></div>
+        <div class="card"><div class="inner back">
+          <img src="logo.jpg" alt="National Player Club card back emblem"><div class="lab">EST. 2026 - SERIES 1</div>
+          <div style="margin-top:8px;font-style:italic;color:var(--muted)">Collect them all.</div>
+        </div></div>
+      </div>
+      <p class="note" style="text-align:center;margin-top:16px">Live preview of the selected bartender. Front on the left, shared club back on the right.</p>
+    </div>
+  </div>
+</section>
+
+<footer>National Player Club · Est. 2026 · Collect them all.</footer>
+
+<script>
+"use strict";
+/* ============================================================
+   CONFIG — club order/release email.
+   Eric: swap this ONE address for the new National Player Club
+   business Gmail when it exists. Every email button uses it.
+   ============================================================ */
+const CONFIG = {
+  clubEmail: "ericnrgnash@gmail.com",
+  contractVersion: "NPC-RELEASE-2026-12-26-v1"
+};
+const $ = id => document.getElementById(id);
+const slug = s => (s || "national-player-club").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "national-player-club";
+function downloadJSON(filename, obj) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(obj, null, 2)], {type: "application/json"}));
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+function mailto(subject, body) {
+  location.href = "mailto:" + CONFIG.clubEmail + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+}
+
+/* ---------- nav highlight ---------- */
+function markNav() {
+  const hash = (location.hash || "#home").slice(1);
+  document.querySelectorAll("[data-nav]").forEach(a => a.classList.toggle("active", a.dataset.nav === hash));
+}
+addEventListener("hashchange", markNav);
+markNav();
+
+/* ---------- signature pad ---------- */
+const pad = $("sigpad"), pctx = pad.getContext("2d");
+let drawing = false, hasSignature = false, last = null;
+pctx.lineWidth = 4; pctx.lineCap = "round"; pctx.lineJoin = "round"; pctx.strokeStyle = "#16130e";
+function padPoint(e) {
+  const r = pad.getBoundingClientRect();
+  return {x: (e.clientX - r.left) * pad.width / r.width, y: (e.clientY - r.top) * pad.height / r.height};
+}
+pad.addEventListener("pointerdown", e => { drawing = true; last = padPoint(e); pad.setPointerCapture(e.pointerId); e.preventDefault(); });
+pad.addEventListener("pointermove", e => {
+  if (!drawing) return;
+  const p = padPoint(e);
+  pctx.beginPath(); pctx.moveTo(last.x, last.y); pctx.lineTo(p.x, p.y); pctx.stroke();
+  last = p; hasSignature = true; e.preventDefault();
+});
+["pointerup", "pointercancel", "pointerleave"].forEach(ev => pad.addEventListener(ev, () => { drawing = false; }));
+$("clearSig").onclick = () => { pctx.clearRect(0, 0, pad.width, pad.height); hasSignature = false; $("releaseStatus").textContent = "Signature cleared. Typed name + checkbox approval still works."; };
+
+/* ---------- release ---------- */
+$("rDate").value = new Date().toISOString().slice(0, 10);
+function releaseData() {
+  return {
+    club: "National Player Club",
+    type: "bartender-photo-release",
+    contractVersion: CONFIG.contractVersion,
+    nameOnCard: $("rName").value.trim(),
+    bar: $("rBar").value.trim(),
+    role: $("rRole").value.trim(),
+    estYear: $("rEst").value.trim(),
+    signatureDrinks: [$("rDrink1").value.trim(), $("rDrink2").value.trim()],
+    arrangement: $("rArrangement").value.trim() || "none",
+    contact: $("rContact").value.trim(),
+    printedName: $("rPrinted").value.trim(),
+    date: $("rDate").value,
+    approved: $("rApprove").checked,
+    approvedAt: new Date().toISOString(),
+    signatureImage: hasSignature ? pad.toDataURL("image/png") : null
+  };
+}
+function validRelease(d) {
+  const missing = [];
+  if (!d.nameOnCard) missing.push("name on card");
+  if (!d.bar) missing.push("bar");
+  if (!d.contact) missing.push("phone or email");
+  if (!d.printedName) missing.push("printed name");
+  if (!d.date) missing.push("date");
+  if (!d.approved) missing.push("approval checkbox");
+  return missing;
+}
+$("downloadRelease").onclick = () => {
+  const d = releaseData(), missing = validRelease(d);
+  if (missing.length) { $("releaseStatus").textContent = "Almost there — still need: " + missing.join(", ") + "."; return; }
+  downloadJSON(slug(d.printedName) + "-npc-release.json", d);
+  $("releaseStatus").textContent = "Signed copy downloaded. Now email it to the club and attach that file before sending.";
+};
+$("emailRelease").onclick = () => {
+  const d = releaseData(), missing = validRelease(d);
+  if (missing.length) { $("releaseStatus").textContent = "Almost there — still need: " + missing.join(", ") + "."; return; }
+  mailto("NPC photo release - " + d.printedName + " (" + d.bar + ")",
+    "Hi National Player Club,\n\nI approved the bartender photo & likeness release for " + d.nameOnCard + " at " + d.bar + ".\n\nIMPORTANT: attach my downloaded signed-copy .json file to this email before sending. It holds my info, approval, and signature.\n\nPrinted name: " + d.printedName + "\nDate: " + d.date + "\nContact: " + d.contact + "\n");
+};
+
+/* ---------- roster builder ---------- */
+function blankBartender(n) {
+  return {name: "", role: "BARTENDER", est: "", bar: "", num: String(n).padStart(3, "0"), rarity: "COMMON",
+    drinks: [{name: "", power: 50, flavor: ""}, {name: "", power: 50, flavor: ""}], photo: null};
+}
+let roster = [{
+  name: "ERIC SIMMONS", role: "BARTENDER", est: "2026", bar: "THE RUSTY NAIL", num: "001", rarity: "ROOKIE CARD",
+  drinks: [
+    {name: "Rumpel Espresso Martini", power: 100, flavor: "Mint, caffeine, and poor decisions."},
+    {name: "Lemon Drop", power: 60, flavor: "Bright, sweet, sneaks up on you."}
+  ],
+  photo: null, examplePhoto: "eric.jpg"
+}];
+let selected = 0;
+const fields = ["name", "role", "est", "bar", "num", "rarity"];
+function current() { return roster[selected]; }
+function syncFormFromCurrent() {
+  const b = current();
+  fields.forEach(f => { $(f).value = b[f] || ""; });
+  $("d1").value = b.drinks[0].name; $("p1").value = b.drinks[0].power; $("f1").value = b.drinks[0].flavor;
+  $("d2").value = b.drinks[1].name; $("p2").value = b.drinks[1].power; $("f2").value = b.drinks[1].flavor;
+  $("photo").value = "";
+}
+function syncCurrentFromForm() {
+  const b = current();
+  fields.forEach(f => { b[f] = $(f).value; });
+  b.drinks = [
+    {name: $("d1").value, power: +$("p1").value || 0, flavor: $("f1").value},
+    {name: $("d2").value, power: +$("p2").value || 0, flavor: $("f2").value}
+  ];
+}
+function renderRosterList() {
+  const list = $("rosterList");
+  list.innerHTML = "";
+  roster.forEach((b, i) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.textContent = (b.num || String(i + 1).padStart(3, "0")) + " · " + (b.name || "New bartender");
+    btn.className = i === selected ? "selected" : "";
+    btn.onclick = () => { syncCurrentFromForm(); selected = i; syncFormFromCurrent(); renderAll(); };
+    list.appendChild(btn);
+  });
+  $("removeBartender").disabled = roster.length <= 1;
+}
+function renderPreview() {
+  const b = current();
+  $("cname").textContent = b.name || "YOUR NAME";
+  $("csub").textContent = (b.role || "BARTENDER") + " - " + (b.bar || "YOUR BAR");
+  $("cest").textContent = b.est ? "Est. " + b.est : "";
+  $("cnum").textContent = b.num || "";
+  $("cd1").textContent = b.drinks[0].name; $("cp1").textContent = b.drinks[0].power; $("cf1").textContent = b.drinks[0].flavor;
+  $("cd2").textContent = b.drinks[1].name; $("cp2").textContent = b.drinks[1].power; $("cf2").textContent = b.drinks[1].flavor;
+  $("cfoot").textContent = "Series 1 - No. " + b.num + " - " + b.rarity;
+  $("cphoto").src = b.photo || b.examplePhoto || "logo.jpg";
+}
+function renderAll() { renderRosterList(); renderPreview(); }
+["name","role","est","bar","num","rarity","d1","p1","f1","d2","p2","f2"].forEach(id =>
+  $(id).addEventListener("input", () => { syncCurrentFromForm(); renderAll(); }));
+$("addBartender").onclick = () => {
+  syncCurrentFromForm();
+  const next = blankBartender(roster.length + 1);
+  next.bar = current().bar;
+  roster.push(next);
+  selected = roster.length - 1;
+  syncFormFromCurrent(); renderAll();
+  $("builderStatus").textContent = "Added bartender " + roster.length + ". Fill in their card on the left.";
+  $("name").focus();
+};
+$("removeBartender").onclick = () => {
+  if (roster.length <= 1) return;
+  const removed = current().name || "that bartender";
+  roster.splice(selected, 1);
+  selected = Math.max(0, selected - 1);
+  syncFormFromCurrent(); renderAll();
+  $("builderStatus").textContent = "Removed " + removed + ". Roster now has " + roster.length + ".";
+};
+$("photo").addEventListener("change", e => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    const img = new Image();
+    img.onload = () => {
+      const scale = Math.min(1, 1000 / img.width);
+      const c = document.createElement("canvas");
+      c.width = Math.round(img.width * scale); c.height = Math.round(img.height * scale);
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+      current().photo = c.toDataURL("image/jpeg", 0.88);
+      delete current().examplePhoto;
+      renderPreview();
+      $("builderStatus").textContent = "Photo added for " + (current().name || "selected bartender") + " and resized for the roster file.";
+    };
+    img.src = reader.result;
+  };
+  reader.readAsDataURL(file);
+});
+function rosterFile() {
+  syncCurrentFromForm();
+  return {
+    club: "National Player Club",
+    type: "bar-roster",
+    version: 2,
+    exportedAt: new Date().toISOString(),
+    bartenders: roster.map(b => ({
+      name: b.name, role: b.role, est: b.est, bar: b.bar, num: b.num, rarity: b.rarity,
+      drinks: b.drinks, photo: b.photo || null
+    }))
+  };
+}
+function rosterWarnings(data) {
+  const warnings = [];
+  data.bartenders.forEach((b, i) => {
+    if (!b.name) warnings.push("bartender " + (i + 1) + " has no name");
+    if (!b.photo) warnings.push((b.name || "bartender " + (i + 1)) + " has no uploaded photo");
+  });
+  return warnings;
+}
+$("saveRoster").onclick = () => {
+  const data = rosterFile(), warnings = rosterWarnings(data);
+  const barName = data.bartenders[0] && data.bartenders[0].bar;
+  downloadJSON(slug(barName) + "-npc-roster.json", data);
+  $("builderStatus").textContent = "Roster downloaded: " + data.bartenders.length + " bartender(s) in one file." +
+    (warnings.length ? " Heads up: " + warnings.join("; ") + "." : " Every card has a photo.");
+};
+$("loadRoster").addEventListener("change", e => {
+  const file = e.target.files[0];
+  if (!file) return;
+  file.text().then(t => {
+    const d = JSON.parse(t);
+    let list = null;
+    if (Array.isArray(d.bartenders)) list = d.bartenders;
+    else if (d.name) list = [d]; /* old single-card file */
+    if (!list || !list.length) throw new Error("No bartenders found in that file.");
+    roster = list.map((b, i) => ({
+      name: b.name || "", role: b.role || "BARTENDER", est: b.est || "", bar: b.bar || "",
+      num: b.num || String(i + 1).padStart(3, "0"), rarity: b.rarity || "COMMON",
+      drinks: [
+        {name: (b.drinks && b.drinks[0] && b.drinks[0].name) || "", power: (b.drinks && b.drinks[0] && b.drinks[0].power) || 0, flavor: (b.drinks && b.drinks[0] && b.drinks[0].flavor) || ""},
+        {name: (b.drinks && b.drinks[1] && b.drinks[1].name) || "", power: (b.drinks && b.drinks[1] && b.drinks[1].power) || 0, flavor: (b.drinks && b.drinks[1] && b.drinks[1].flavor) || ""}
+      ],
+      photo: b.photo || null
+    }));
+    selected = 0;
+    syncFormFromCurrent(); renderAll();
+    $("builderStatus").textContent = "Loaded roster with " + roster.length + " bartender(s). Edit anything, then download again to reorder.";
+  }).catch(err => { $("builderStatus").textContent = "Could not load that file: " + err.message; });
+});
+$("orderRoster").onclick = () => {
+  const data = rosterFile(), warnings = rosterWarnings(data);
+  const barName = (data.bartenders[0] && data.bartenders[0].bar) || "our bar";
+  const names = data.bartenders.map(b => "- " + (b.num || "?") + " " + (b.name || "(unnamed)") + " (" + b.rarity + ")").join("\n");
+  mailto("NPC roster order - " + barName + " (" + data.bartenders.length + " bartenders)",
+    "Hi National Player Club,\n\nHere is our full staff roster for " + barName + ":\n\n" + names +
+    "\n\nIMPORTANT: attach the downloaded roster .json file to this email before sending. It holds every bartender's info and photo.\n" +
+    (warnings.length ? "\nNote: " + warnings.join("; ") + ".\n" : ""));
+};
+/* Embed Eric's example photo into the roster when served over http(s),
+   so the preloaded example downloads complete. Harmless if it fails. */
+fetch("eric.jpg").then(r => r.ok ? r.blob() : Promise.reject()).then(blob => {
+  const reader = new FileReader();
+  reader.onload = () => { if (roster[0] && !roster[0].photo) { roster[0].photo = reader.result; renderPreview(); } };
+  reader.readAsDataURL(blob);
+}).catch(() => {});
+syncFormFromCurrent();
+renderAll();
+</script>
+</body>
+</html>
