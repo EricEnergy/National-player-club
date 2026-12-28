@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>National Player Club — Collect Your Bartenders</title>
-<meta name="description" content="National Player Club turns bartenders into collectible trading cards. Build your bar's full roster, approve the photo release, and collect them all.">
+<title>National Pour Club — Collect Your Bartenders</title>
+<meta name="description" content="National Pour Club turns bartenders into collectible trading cards. Build your bar's full roster, approve the photo release, and collect them all.">
 <style>
 :root{--gold:#c9a45c;--tan:#d8c49a;--cream:#f2ede4;--muted:#aaa091;--bg:#0a0a0b;--panel:#141311;--line:#3a3325}
 *{box-sizing:border-box}
@@ -73,7 +73,7 @@ footer{border-top:1px solid var(--line);text-align:center;padding:30px 20px;colo
 <body>
 <header>
   <div class="nav">
-    <div class="brand">NATIONAL <span>PLAYER CLUB</span></div>
+    <div class="brand">NATIONAL <span>POUR CLUB</span></div>
     <nav aria-label="Main navigation">
       <a href="#home" data-nav="home">Home</a>
       <a href="#release" data-nav="release">Photo Release</a>
@@ -83,10 +83,10 @@ footer{border-top:1px solid var(--line);text-align:center;padding:30px 20px;colo
 </header>
 
 <section id="home" class="hero">
-  <img src="logo.jpg" alt="National Player Club Nashville emblem">
+  <img src="logo.jpg" alt="National Pour Club Nashville emblem">
   <div class="eyebrow">Est. 2026 · Series 1</div>
   <h1>Your bartenders. Their cards. Collect them all.</h1>
-  <p class="lede">National Player Club turns the people behind the bar into collectible trading cards — photo on the front, their two signature pours as attacks, and the club emblem on every back. A bartender who works two bars gets a different card at each one, so the chase follows the person.</p>
+  <p class="lede">National Pour Club turns the people behind the bar into collectible trading cards — photo on the front, their two signature pours as attacks, and the club emblem on every back. A bartender who works two bars gets a different card at each one, so the chase follows the person.</p>
   <div class="cta">
     <a class="btn" href="#builder">Build a bar roster</a>
     <a class="btn alt" href="#release">Bartender photo release</a>
@@ -130,12 +130,12 @@ footer{border-top:1px solid var(--line);text-align:center;padding:30px 20px;colo
     </form>
     <div class="panel">
       <div class="contract" id="contractText">
-        <h3>National Player Club — Bartender Photo &amp; Likeness Release</h3>
+        <h3>National Pour Club — Bartender Photo &amp; Likeness Release</h3>
         <p><em>One form per bartender, per bar. Keep a signed copy.</em></p>
-        <p>I give Eric Simmons / National Player Club permission to use the photo I provide, along with my name, bar, role, Est. year, and signature drinks listed in this form, to:</p>
+        <p>I give Eric Simmons / National Pour Club permission to use the photo I provide, along with my name, bar, role, Est. year, and signature drinks listed in this form, to:</p>
         <ol>
-          <li>Design, print, and sell collectible trading cards featuring me, including in multi-card packs sold at bars and through National Player Club channels;</li>
-          <li>Show my card in promotion for the cards — social media, the National Player Club website, in-bar displays, and pack packaging;</li>
+          <li>Design, print, and sell collectible trading cards featuring me, including in multi-card packs sold at bars and through National Pour Club channels;</li>
+          <li>Show my card in promotion for the cards — social media, the National Pour Club website, in-bar displays, and pack packaging;</li>
           <li>Crop, resize, and lightly edit my photo for card layout (no edits that change how I look or put me in a false situation).</li>
         </ol>
         <h3>Terms</h3>
@@ -144,7 +144,7 @@ footer{border-top:1px solid var(--line);text-align:center;padding:30px 20px;colo
         <p><strong>One bar, one card:</strong> This form covers my card for the bar named in this form. A card at another bar needs its own form.</p>
         <p><strong>My photo:</strong> The photo I provide is mine to share, and I am over 18.</p>
         <p><strong>No endorsement games:</strong> My card does not mean I endorse any product beyond the bar and drinks listed in this form.</p>
-        <p class="note">Contract version NPC-RELEASE-2026-12-26-v1. Plain-language model contract prepared for National Player Club.</p>
+        <p class="note">Contract version NPC-RELEASE-2026-12-26-v1. Plain-language model contract prepared for National Pour Club.</p>
       </div>
     </div>
   </div>
@@ -201,7 +201,7 @@ footer{border-top:1px solid var(--line);text-align:center;padding:30px 20px;colo
           <div class="foot"><span id="cfoot"></span><b>2027</b></div>
         </div></div>
         <div class="card"><div class="inner back">
-          <img src="logo.jpg" alt="National Player Club card back emblem"><div class="lab">EST. 2026 - SERIES 1</div>
+          <img src="logo.jpg" alt="National Pour Club card back emblem"><div class="lab">EST. 2026 - SERIES 1</div>
           <div style="margin-top:8px;font-style:italic;color:var(--muted)">Collect them all.</div>
         </div></div>
       </div>
@@ -210,17 +210,17 @@ footer{border-top:1px solid var(--line);text-align:center;padding:30px 20px;colo
   </div>
 </section>
 
-<footer>National Player Club · Est. 2026 · Collect them all.</footer>
+<footer>National Pour Club · Est. 2026 · Collect them all.</footer>
 
 <script>
 "use strict";
 /* ============================================================
    CONFIG — club order/release email.
-   Eric: swap this ONE address for the new National Player Club
+   Eric: swap this ONE address for the new National Pour Club
    business Gmail when it exists. Every email button uses it.
    ============================================================ */
 const CONFIG = {
-  clubEmail: "ericnrgnash@gmail.com",
+  clubEmail: "nationalpourclub@gmail.com",
   contractVersion: "NPC-RELEASE-2026-12-26-v1"
 };
 const $ = id => document.getElementById(id);
@@ -268,7 +268,7 @@ $("clearSig").onclick = () => { pctx.clearRect(0, 0, pad.width, pad.height); has
 $("rDate").value = new Date().toISOString().slice(0, 10);
 function releaseData() {
   return {
-    club: "National Player Club",
+    club: "National Pour Club",
     type: "bartender-photo-release",
     contractVersion: CONFIG.contractVersion,
     nameOnCard: $("rName").value.trim(),
@@ -305,7 +305,7 @@ $("emailRelease").onclick = () => {
   const d = releaseData(), missing = validRelease(d);
   if (missing.length) { $("releaseStatus").textContent = "Almost there — still need: " + missing.join(", ") + "."; return; }
   mailto("NPC photo release - " + d.printedName + " (" + d.bar + ")",
-    "Hi National Player Club,\n\nI approved the bartender photo & likeness release for " + d.nameOnCard + " at " + d.bar + ".\n\nIMPORTANT: attach my downloaded signed-copy .json file to this email before sending. It holds my info, approval, and signature.\n\nPrinted name: " + d.printedName + "\nDate: " + d.date + "\nContact: " + d.contact + "\n");
+    "Hi National Pour Club,\n\nI approved the bartender photo & likeness release for " + d.nameOnCard + " at " + d.bar + ".\n\nIMPORTANT: attach my downloaded signed-copy .json file to this email before sending. It holds my info, approval, and signature.\n\nPrinted name: " + d.printedName + "\nDate: " + d.date + "\nContact: " + d.contact + "\n");
 };
 
 /* ---------- roster builder ---------- */
@@ -407,7 +407,7 @@ $("photo").addEventListener("change", e => {
 function rosterFile() {
   syncCurrentFromForm();
   return {
-    club: "National Player Club",
+    club: "National Pour Club",
     type: "bar-roster",
     version: 2,
     exportedAt: new Date().toISOString(),
@@ -460,7 +460,7 @@ $("orderRoster").onclick = () => {
   const barName = (data.bartenders[0] && data.bartenders[0].bar) || "our bar";
   const names = data.bartenders.map(b => "- " + (b.num || "?") + " " + (b.name || "(unnamed)") + " (" + b.rarity + ")").join("\n");
   mailto("NPC roster order - " + barName + " (" + data.bartenders.length + " bartenders)",
-    "Hi National Player Club,\n\nHere is our full staff roster for " + barName + ":\n\n" + names +
+    "Hi National Pour Club,\n\nHere is our full staff roster for " + barName + ":\n\n" + names +
     "\n\nIMPORTANT: attach the downloaded roster .json file to this email before sending. It holds every bartender's info and photo.\n" +
     (warnings.length ? "\nNote: " + warnings.join("; ") + ".\n" : ""));
 };
