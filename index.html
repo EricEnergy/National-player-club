@@ -83,7 +83,7 @@ footer{border-top:1px solid var(--line);text-align:center;padding:30px 20px;colo
 </header>
 
 <section id="home" class="hero">
-  <img src="logo.jpg" alt="National Pour Club Nashville emblem">
+  <img src="assets/logo.jpg" alt="National Pour Club Nashville emblem">
   <div class="eyebrow">Est. 2026 · Series 1</div>
   <h1>Your bartenders. Their cards. Collect them all.</h1>
   <p class="lede">National Pour Club turns the people behind the bar into collectible trading cards — photo on the front, their two signature pours as attacks, and the club emblem on every back. A bartender who works two bars gets a different card at each one, so the chase follows the person.</p>
@@ -192,7 +192,7 @@ footer{border-top:1px solid var(--line);text-align:center;padding:30px 20px;colo
     <div>
       <div class="cards">
         <div class="card"><div class="inner">
-          <img class="photo" id="cphoto" src="eric.jpg" alt="Bartender card photo preview"><div class="badge" id="cnum">001</div>
+          <img class="photo" id="cphoto" src="assets/eric.jpg" alt="Bartender card photo preview"><div class="badge" id="cnum">001</div>
           <div class="name" id="cname"></div>
           <div class="sub"><span id="cest"></span><span id="csub" style="float:none;color:var(--gold)"></span></div>
           <hr><div class="lab">SIGNATURE POURS</div>
@@ -201,7 +201,7 @@ footer{border-top:1px solid var(--line);text-align:center;padding:30px 20px;colo
           <div class="foot"><span id="cfoot"></span><b>2027</b></div>
         </div></div>
         <div class="card"><div class="inner back">
-          <img src="logo.jpg" alt="National Pour Club card back emblem"><div class="lab">EST. 2026 - SERIES 1</div>
+          <img src="assets/logo.jpg" alt="National Pour Club card back emblem"><div class="lab">EST. 2026 - SERIES 1</div>
           <div style="margin-top:8px;font-style:italic;color:var(--muted)">Collect them all.</div>
         </div></div>
       </div>
@@ -319,7 +319,7 @@ let roster = [{
     {name: "Rumpel Espresso Martini", power: 100, flavor: "Mint, caffeine, and poor decisions."},
     {name: "Lemon Drop", power: 60, flavor: "Bright, sweet, sneaks up on you."}
   ],
-  photo: null, examplePhoto: "eric.jpg"
+  photo: null, examplePhoto: "assets/eric.jpg"
 }];
 let selected = 0;
 const fields = ["name", "role", "est", "bar", "num", "rarity"];
@@ -361,7 +361,7 @@ function renderPreview() {
   $("cd1").textContent = b.drinks[0].name; $("cp1").textContent = b.drinks[0].power; $("cf1").textContent = b.drinks[0].flavor;
   $("cd2").textContent = b.drinks[1].name; $("cp2").textContent = b.drinks[1].power; $("cf2").textContent = b.drinks[1].flavor;
   $("cfoot").textContent = "Series 1 - No. " + b.num + " - " + b.rarity;
-  $("cphoto").src = b.photo || b.examplePhoto || "logo.jpg";
+  $("cphoto").src = b.photo || b.examplePhoto || "assets/logo.jpg";
 }
 function renderAll() { renderRosterList(); renderPreview(); }
 ["name","role","est","bar","num","rarity","d1","p1","f1","d2","p2","f2"].forEach(id =>
@@ -466,7 +466,7 @@ $("orderRoster").onclick = () => {
 };
 /* Embed Eric's example photo into the roster when served over http(s),
    so the preloaded example downloads complete. Harmless if it fails. */
-fetch("eric.jpg").then(r => r.ok ? r.blob() : Promise.reject()).then(blob => {
+fetch("assets/eric.jpg").then(r => r.ok ? r.blob() : Promise.reject()).then(blob => {
   const reader = new FileReader();
   reader.onload = () => { if (roster[0] && !roster[0].photo) { roster[0].photo = reader.result; renderPreview(); } };
   reader.readAsDataURL(blob);
