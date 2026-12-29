@@ -11,7 +11,7 @@ let roster = [{
     {name: "Rumpel Espresso Martini", power: 100, flavor: "Mint, caffeine, and poor decisions."},
     {name: "Lemon Drop", power: 60, flavor: "Bright, sweet, sneaks up on you."}
   ],
-  photo: null, examplePhoto: "assets/eric.jpg"
+  photo: null, examplePhoto: "assets/eric.png"
 }];
 let selected = 0;
 const fields = ["name", "role", "est", "bar", "num", "rarity"];
@@ -53,7 +53,7 @@ function renderPreview() {
   $("cd1").textContent = b.drinks[0].name; $("cp1").textContent = b.drinks[0].power; $("cf1").textContent = b.drinks[0].flavor;
   $("cd2").textContent = b.drinks[1].name; $("cp2").textContent = b.drinks[1].power; $("cf2").textContent = b.drinks[1].flavor;
   $("cfoot").textContent = "Series 1 - No. " + b.num + " - " + b.rarity;
-  $("cphoto").src = b.photo || b.examplePhoto || "assets/logo.jpg";
+  $("cphoto").src = b.photo || b.examplePhoto || "assets/logo.png";
 }
 function renderAll() { renderRosterList(); renderPreview(); }
 ["name","role","est","bar","num","rarity","d1","p1","f1","d2","p2","f2"].forEach(id =>
@@ -158,7 +158,7 @@ $("orderRoster").onclick = () => {
 };
 /* Embed Eric's example photo into the roster when served over http(s),
    so the preloaded example downloads complete. Harmless if it fails. */
-fetch("assets/eric.jpg").then(r => r.ok ? r.blob() : Promise.reject()).then(blob => {
+fetch("assets/eric.png").then(r => r.ok ? r.blob() : Promise.reject()).then(blob => {
   const reader = new FileReader();
   reader.onload = () => { if (roster[0] && !roster[0].photo) { roster[0].photo = reader.result; renderPreview(); } };
   reader.readAsDataURL(blob);
