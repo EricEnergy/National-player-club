@@ -19,7 +19,6 @@ pad.addEventListener("pointermove", e => {
 $("clearSig").onclick = () => { pctx.clearRect(0, 0, pad.width, pad.height); hasSignature = false; $("releaseStatus").textContent = "Signature cleared. Typed name + checkbox approval still works."; };
 
 /* ---------- release ---------- */
-restrictYearInput($("rEst"));
 $("rDate").value = new Date().toISOString().slice(0, 10);
 function releaseData() {
   return {
@@ -29,7 +28,6 @@ function releaseData() {
     nameOnCard: $("rName").value.trim(),
     bar: $("rBar").value.trim(),
     role: $("rRole").value.trim(),
-    estYear: $("rEst").value.trim(),
     contact: $("rContact").value.trim(),
     printedName: $("rPrinted").value.trim(),
     date: $("rDate").value,
@@ -39,13 +37,12 @@ function releaseData() {
 }
 function validRelease(d) {
   const missing = [];
-  if (!d.nameOnCard) missing.push("name on card");
+  if (!d.nameOnCard) missing.push("bartender's full name");
   if (!d.bar) missing.push("bar");
   if (!d.contact) missing.push("phone or email");
   if (!d.printedName) missing.push("printed name");
   if (!d.date) missing.push("date");
   if (!d.approved) missing.push("approval checkbox");
-  if (d.estYear && !isValidYear(d.estYear)) missing.push("a 4-digit Est. year");
   return missing;
 }
 /* Drawn signature as JPEG bytes on white (PDF embeds JPEG directly). */

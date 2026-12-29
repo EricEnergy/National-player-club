@@ -6,7 +6,7 @@
    ============================================================ */
 const CONFIG = {
   clubEmail: "nationalpourclub@gmail.com",
-  contractVersion: "NPC-RELEASE-2026-12-28-v2",
+  contractVersion: "NPC-RELEASE-2026-12-28-v3",
   /* Printer limits: one order covers 1-14 bartender designs,
      with a minimum print run of 25 cards per bartender. */
   maxBartendersPerOrder: 14,

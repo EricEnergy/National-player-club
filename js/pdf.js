@@ -72,16 +72,15 @@ function buildReleasePdf(d, signature) {
   para("One form per bartender, per bar. Keep a signed copy.", {font: "F3", before: 4});
 
   add("Bartender information", {size: 11.5, font: "F2", leading: 15, before: 9});
-  field("Name on card:", d.nameOnCard);
+  field("Bartender's full name:", d.nameOnCard);
   field("Bar:", d.bar);
   field("Role:", d.role);
-  field("Est. year:", d.estYear);
   field("Phone or email:", d.contact);
   field("Printed name:", d.printedName);
   field("Date:", d.date);
 
   add("Permission", {size: 11.5, font: "F2", leading: 15, before: 9});
-  para("I give National Pour Club permission to use the photo I provide, along with my name, bar, role, and Est. year listed in this form, to:");
+  para("I give National Pour Club permission to use the photo I provide, along with my name, bar, and role listed in this form, to:");
   para("1. Design, print, and sell collectible trading cards featuring me, including in multi-card packs sold at bars and through National Pour Club channels;", {indent: 18});
   para("2. Show my card in promotion for the cards - social media, the National Pour Club website, in-bar displays, and pack packaging;", {indent: 18});
   para("3. Crop, resize, and lightly edit my photo for card layout (no edits that change how I look or put me in a false situation).", {indent: 18});
