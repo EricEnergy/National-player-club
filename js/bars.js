@@ -6,7 +6,7 @@ const PARTICIPATING_BARS = [
   {
     name: "The Rusty Nail",
     city: "Hermitage, Nashville, TN",
-    logo: "assets/rusty-nail-logo.png",
+    logo: "assets/rusty-nail-logo.jpg",
     link: "https://www.instagram.com/therustynailtn"
   }
 ];
