@@ -41,9 +41,9 @@
       <canvas id="sigpad" width="700" height="340" aria-label="Signature pad"></canvas>
       <button type="button" class="alt" id="clearSig">Clear signature</button>
       <div class="check"><input type="checkbox" id="rApprove"><span>I have read the contract on this page and I approve it. Typing my printed name and checking this box is my approval, with or without a drawn signature.</span></div>
-      <button type="button" id="downloadRelease">Download my signed copy (.json)</button>
+      <button type="button" id="downloadRelease">Download my signed copy (PDF)</button>
       <button type="button" class="alt" id="emailRelease">Email my signed copy to the club</button>
-      <p class="note">Your signed copy is one file holding your info, approval time, contract version, and drawn signature if you added one. Browsers can't attach files to email automatically, so download the file first, then attach it to the email before sending.</p>
+      <p class="note">Your signed copy is a PDF holding your info, the full contract, approval time, contract version, and drawn signature if you added one — keep a copy for yourself. Browsers can't attach files to email automatically, so download the PDF first, then attach it to the email before sending.</p>
       <p class="status" id="releaseStatus" aria-live="polite"></p>
     </form>
     <div class="panel">
@@ -72,6 +72,7 @@
 
 <script src="js/config.js"></script>
 <script src="js/main.js"></script>
+<script src="js/pdf.js"></script>
 <script src="js/release.js"></script>
 </body>
 </html>
