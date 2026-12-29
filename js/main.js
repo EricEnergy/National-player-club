@@ -14,12 +14,14 @@ function downloadJSON(filename, obj) {
 /* Open Gmail web compose in a new tab (a plain email link does nothing
    useful when no desktop mail client is set up). The sender still
    attaches the downloaded file by hand — browsers can't do it. */
-function emailClub(subject, body) {
-  const url = "https://mail.google.com/mail/?view=cm&fs=1" +
+function gmailComposeUrl(subject, body) {
+  return "https://mail.google.com/mail/?view=cm&fs=1" +
     "&to=" + encodeURIComponent(CONFIG.clubEmail) +
     "&su=" + encodeURIComponent(subject) +
     "&body=" + encodeURIComponent(body);
-  window.open(url, "_blank", "noopener");
+}
+function emailClub(subject, body) {
+  window.open(gmailComposeUrl(subject, body), "_blank", "noopener");
 }
 /* Est. year: digits only, max 4. */
 function restrictYearInput(el) {

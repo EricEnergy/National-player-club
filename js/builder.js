@@ -1,5 +1,9 @@
 "use strict";
 /* Roster builder: staff stack state, preview, photo handling, roster download/load, order email. Depends on config.js + main.js helpers. */
+/* Printer limits (config.js): 1-14 bartender designs per order,
+   minimum print run 25 cards per bartender. */
+const MAX_BARTENDERS = CONFIG.maxBartendersPerOrder || 14;
+const MIN_CARDS_PER_BARTENDER = CONFIG.minCardsPerBartender || 25;
 /* ---------- roster builder ---------- */
 function blankBartender(n) {
   return {name: "", role: "BARTENDER", est: "", bar: "", num: String(n).padStart(3, "0"), rarity: "COMMON",
@@ -43,6 +47,13 @@ function renderRosterList() {
     list.appendChild(btn);
   });
   $("removeBartender").disabled = roster.length <= 1;
+  const atMax = roster.length >= MAX_BARTENDERS;
+  $("addBartender").disabled = atMax;
+  $("addBartender").title = atMax
+    ? "Maximum " + MAX_BARTENDERS + " bartenders per order — start a second order for more."
+    : "";
+  $("rosterCount").textContent = "Roster: " + roster.length + " of " + MAX_BARTENDERS + " bartenders" +
+    (atMax ? " — maximum reached; a larger staff needs a second order." : ".");
 }
 function renderPreview() {
   const b = current();
@@ -59,13 +70,19 @@ function renderAll() { renderRosterList(); renderPreview(); }
 ["name","role","est","bar","num","rarity","d1","p1","f1","d2","p2","f2"].forEach(id =>
   $(id).addEventListener("input", () => { syncCurrentFromForm(); renderAll(); }));
 $("addBartender").onclick = () => {
+  if (roster.length >= MAX_BARTENDERS) {
+    $("builderStatus").textContent = "Maximum " + MAX_BARTENDERS + " bartenders per order (printer limit). " +
+      "Send this roster as one order and start a second roster for the rest of the staff.";
+    return;
+  }
   syncCurrentFromForm();
   const next = blankBartender(roster.length + 1);
   next.bar = current().bar;
   roster.push(next);
   selected = roster.length - 1;
   syncFormFromCurrent(); renderAll();
-  $("builderStatus").textContent = "Added bartender " + roster.length + ". Fill in their card on the left.";
+  $("builderStatus").textContent = "Added bartender " + roster.length + " of " + MAX_BARTENDERS + ". Fill in their card on the left." +
+    (roster.length >= MAX_BARTENDERS ? " That's the per-order maximum — a larger staff needs a second order." : "");
   $("name").focus();
 };
 $("removeBartender").onclick = () => {
@@ -138,6 +155,8 @@ $("loadRoster").addEventListener("change", e => {
     if (Array.isArray(d.bartenders)) list = d.bartenders;
     else if (d.name) list = [d]; /* old single-card file */
     if (!list || !list.length) throw new Error("No bartenders found in that file.");
+    if (list.length > MAX_BARTENDERS) throw new Error("That roster has " + list.length + " bartenders, over the " +
+      MAX_BARTENDERS + "-per-order printer maximum. Split it into two orders of " + MAX_BARTENDERS + " or fewer.");
     roster = list.map((b, i) => ({
       name: b.name || "", role: b.role || "BARTENDER", est: String(b.est || "").replace(/\D/g, "").slice(0, 4), bar: b.bar || "",
       num: b.num || String(i + 1).padStart(3, "0"), rarity: b.rarity || "COMMON",
@@ -160,6 +179,7 @@ $("orderRoster").onclick = () => {
   const names = data.bartenders.map(b => "- " + (b.num || "?") + " " + (b.name || "(unnamed)") + " (" + b.rarity + ")").join("\n");
   emailClub("NPC roster order - " + barName + " (" + data.bartenders.length + " bartenders)",
     "Hi National Pour Club,\n\nHere is our full staff roster for " + barName + ":\n\n" + names +
+    "\n\nOrder limits noted: 1-" + MAX_BARTENDERS + " bartenders per order, minimum print run " + MIN_CARDS_PER_BARTENDER + " cards per bartender." +
     "\n\nIMPORTANT: attach the downloaded roster .json file to this email before sending. It holds every bartender's info and photo.\n" +
     (warnings.length ? "\nNote: " + warnings.join("; ") + ".\n" : ""));
 };

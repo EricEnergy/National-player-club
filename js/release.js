@@ -81,9 +81,14 @@ function signatureJpeg() {
   for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
   return {jpegBytes: bytes, width: c.width, height: c.height};
 }
-$("downloadRelease").onclick = () => {
+/* One button, both actions: download the signed PDF and open the club
+   email, so neither step gets forgotten. The compose tab is opened
+   first, synchronously inside the click, so popup blockers allow it;
+   it is pointed at Gmail after the PDF download is triggered. */
+$("downloadEmailRelease").onclick = () => {
   const d = releaseData(), missing = validRelease(d);
   if (missing.length) { $("releaseStatus").textContent = "Almost there — still need: " + missing.join(", ") + "."; return; }
+  const composeTab = window.open("", "_blank");
   const pdf = buildReleasePdf(d, signatureJpeg());
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob([pdf], {type: "application/pdf"}));
@@ -92,11 +97,13 @@ $("downloadRelease").onclick = () => {
   a.click();
   a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 4000);
-  $("releaseStatus").textContent = "Signed PDF downloaded. Now email it to the club and attach that PDF before sending.";
-};
-$("emailRelease").onclick = () => {
-  const d = releaseData(), missing = validRelease(d);
-  if (missing.length) { $("releaseStatus").textContent = "Almost there — still need: " + missing.join(", ") + "."; return; }
-  emailClub("NPC photo release - " + d.printedName + " (" + d.bar + ")",
-    "Hi National Pour Club,\n\nI approved the bartender photo & likeness release for " + d.nameOnCard + " at " + d.bar + ".\n\nIMPORTANT: attach my downloaded signed-copy PDF to this email before sending. It holds my info, approval, and signature.\n\nPrinted name: " + d.printedName + "\nDate: " + d.date + "\nContact: " + d.contact + "\n");
+  const subject = "NPC photo release - " + d.printedName + " (" + d.bar + ")";
+  const body = "Hi National Pour Club,\n\nI approved the bartender photo & likeness release for " + d.nameOnCard + " at " + d.bar + ".\n\nIMPORTANT: attach my downloaded signed-copy PDF to this email before sending. It holds my info, approval, and signature.\n\nPrinted name: " + d.printedName + "\nDate: " + d.date + "\nContact: " + d.contact + "\n";
+  if (composeTab) {
+    composeTab.opener = null;
+    composeTab.location.href = gmailComposeUrl(subject, body);
+    $("releaseStatus").textContent = "Signed PDF downloaded and email to the club opened — attach the downloaded PDF to that email before sending.";
+  } else {
+    $("releaseStatus").textContent = "Signed PDF downloaded, but your browser blocked the email tab. Allow popups for this site, then press the button again to open the email — and attach the downloaded PDF before sending.";
+  }
 };

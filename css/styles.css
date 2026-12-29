@@ -37,7 +37,9 @@ button.alt{background:transparent;color:var(--gold);border:1px solid var(--gold)
 button.danger{background:transparent;color:#e0a49a;border:1px solid #7a453d}
 button:disabled{opacity:.45;cursor:not-allowed}
 .note{font-size:13px;color:var(--muted);line-height:1.55;font-family:Arial,sans-serif}
-.contract{max-height:430px;overflow:auto;background:#0f0e0c;border:1px solid var(--line);border-radius:10px;padding:18px;line-height:1.6;color:#e5ddcc}
+/* Full-height contract: all terms visible, page scrolls — no inner
+   scroll trap, which is hard to use on a phone. */
+.contract{background:#0f0e0c;border:1px solid var(--line);border-radius:10px;padding:18px;line-height:1.6;color:#e5ddcc}
 .contract h3{margin-top:0;color:var(--gold)}
 .check{display:flex;gap:10px;align-items:flex-start;margin-top:18px;font-family:Arial,sans-serif;line-height:1.5}
 .check input{width:22px;height:22px;flex:0 0 auto;margin-top:1px;accent-color:var(--gold)}

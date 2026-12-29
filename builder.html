@@ -36,7 +36,7 @@
 <section id="builder">
   <div class="eyebrow">For bars</div>
   <h1 class="page-title">Create your cards</h1>
-  <p class="lede" style="margin-left:0">Build the whole staff stack, not one bartender at a time. Add everyone, click a name to edit their card, then download one roster file for the order.</p>
+  <p class="lede" style="margin-left:0">Build the whole staff stack, not one bartender at a time. Add everyone, click a name to edit their card, then download one roster file for the order. One order covers 1–14 bartenders, with a minimum print run of 25 cards per bartender.</p>
   <div class="split">
     <form class="panel" id="builderForm">
       <h3>Staff roster</h3>
@@ -45,6 +45,7 @@
         <div><button type="button" class="alt" id="addBartender">+ Add bartender</button></div>
         <div><button type="button" class="danger" id="removeBartender">Remove selected</button></div>
       </div>
+      <p class="note" id="rosterLimits">Orders are 1–14 bartenders per order (printer maximum), minimum print run 25 cards per bartender. <span id="rosterCount"></span></p>
       <label for="name">Name on card</label><input id="name">
       <div class="row">
         <div><label for="role">Role</label><input id="role"></div>
