@@ -30,8 +30,6 @@ function releaseData() {
     bar: $("rBar").value.trim(),
     role: $("rRole").value.trim(),
     estYear: $("rEst").value.trim(),
-    signatureDrinks: [$("rDrink1").value.trim(), $("rDrink2").value.trim()],
-    arrangement: $("rArrangement").value.trim() || "none",
     contact: $("rContact").value.trim(),
     printedName: $("rPrinted").value.trim(),
     date: $("rDate").value,
