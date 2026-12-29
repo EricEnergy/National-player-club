@@ -33,7 +33,7 @@ const isValidYear = v => /^\d{4}$/.test(String(v || "").trim());
 /* ---------- nav highlight (by page) ---------- */
 function markNav() {
   const page = location.pathname.split("/").pop() || "index.html";
-  const key = page === "release.html" ? "release" : page === "builder.html" ? "builder" : "home";
+  const key = page === "release.html" ? "release" : page === "builder.html" ? "builder" : page === "bars.html" ? "bars" : "home";
   document.querySelectorAll("[data-nav]").forEach(a => a.classList.toggle("active", a.dataset.nav === key));
 }
 markNav();
