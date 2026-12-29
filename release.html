@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Photo Release — National Pour Club</title>
+<meta name="description" content="Bartender photo and likeness release for National Pour Club trading cards.">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<header>
+  <div class="nav">
+    <div class="brand">NATIONAL <span>POUR CLUB</span></div>
+    <nav aria-label="Main navigation">
+      <a href="index.html" data-nav="home">Home</a>
+      <a href="release.html" data-nav="release" class="active">Photo Release</a>
+      <a href="builder.html" data-nav="builder">Create Your Cards</a>
+    </nav>
+  </div>
+</header>
+
+<section id="release">
+  <div class="eyebrow">For bartenders</div>
+  <h2>Photo &amp; likeness release</h2>
+  <p class="lede" style="margin-left:0">One form per bartender, per bar. Fill this in, read the contract, approve it, then download your signed copy and email it to the club.</p>
+  <div class="split">
+    <form class="panel" id="releaseForm">
+      <h3>Your card info</h3>
+      <label for="rName">Name on card</label><input id="rName" autocomplete="name" placeholder="e.g. Jordan Lee">
+      <label for="rBar">Bar</label><input id="rBar" placeholder="e.g. The Rusty Nail">
+      <div class="row">
+        <div><label for="rRole">Role</label><input id="rRole" value="Bartender"></div>
+        <div><label for="rEst">Est. year</label><input id="rEst" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" placeholder="e.g. 2024"></div>
+      </div>
+      <label for="rDrink1">Signature drink #1</label><input id="rDrink1">
+      <label for="rDrink2">Signature drink #2</label><input id="rDrink2">
+      <label for="rArrangement">Free packs / cut / other arrangement</label><input id="rArrangement" value="none">
+      <label for="rContact">Phone or email for proofs / questions</label><input id="rContact" autocomplete="email">
+      <div class="row">
+        <div><label for="rPrinted">Printed name (type to sign)</label><input id="rPrinted" autocomplete="name"></div>
+        <div><label for="rDate">Date</label><input id="rDate" type="date"></div>
+      </div>
+      <label>Draw your signature (optional)</label>
+      <canvas id="sigpad" width="700" height="340" aria-label="Signature pad"></canvas>
+      <button type="button" class="alt" id="clearSig">Clear signature</button>
+      <div class="check"><input type="checkbox" id="rApprove"><span>I have read the contract on this page and I approve it. Typing my printed name and checking this box is my approval, with or without a drawn signature.</span></div>
+      <button type="button" id="downloadRelease">Download my signed copy (.json)</button>
+      <button type="button" class="alt" id="emailRelease">Email my signed copy to the club</button>
+      <p class="note">Your signed copy is one file holding your info, approval time, contract version, and drawn signature if you added one. Browsers can't attach files to email automatically, so download the file first, then attach it to the email before sending.</p>
+      <p class="status" id="releaseStatus" aria-live="polite"></p>
+    </form>
+    <div class="panel">
+      <div class="contract" id="contractText">
+        <h3>National Pour Club — Bartender Photo &amp; Likeness Release</h3>
+        <p><em>One form per bartender, per bar. Keep a signed copy.</em></p>
+        <p>I give National Pour Club permission to use the photo I provide, along with my name, bar, role, Est. year, and signature drinks listed in this form, to:</p>
+        <ol>
+          <li>Design, print, and sell collectible trading cards featuring me, including in multi-card packs sold at bars and through National Pour Club channels;</li>
+          <li>Show my card in promotion for the cards — social media, the National Pour Club website, in-bar displays, and pack packaging;</li>
+          <li>Crop, resize, and lightly edit my photo for card layout (no edits that change how I look or put me in a false situation).</li>
+        </ol>
+        <h3>Terms</h3>
+        <p><strong>Payment:</strong> I understand I am not being paid for this permission unless a separate written agreement says otherwise. Any free packs, cut, or other arrangement is whatever I entered in the arrangement field on this form.</p>
+        <p><strong>How long:</strong> This permission covers cards printed while it is in effect. I can revoke it in writing (email is fine) at any time; revocation stops <em>future</em> printings, but cards already printed or sold stay out there.</p>
+        <p><strong>One bar, one card:</strong> This form covers my card for the bar named in this form. A card at another bar needs its own form.</p>
+        <p><strong>My photo:</strong> The photo I provide is mine to share, and I am over 18.</p>
+        <p><strong>No endorsement games:</strong> My card does not mean I endorse any product beyond the bar and drinks listed in this form.</p>
+        <p class="note">Contract version NPC-RELEASE-2026-12-26-v1. Plain-language model contract prepared for National Pour Club.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>National Pour Club · Est. 2026 · Collect them all.</footer>
+
+<script src="js/config.js"></script>
+<script src="js/main.js"></script>
+<script src="js/release.js"></script>
+</body>
+</html>

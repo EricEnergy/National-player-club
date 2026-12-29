@@ -12,21 +12,21 @@
   <div class="nav">
     <div class="brand">NATIONAL <span>POUR CLUB</span></div>
     <nav aria-label="Main navigation">
-      <a href="#home" data-nav="home">Home</a>
-      <a href="#release" data-nav="release">Photo Release</a>
-      <a href="#builder" data-nav="builder">Create Your Cards</a>
+      <a href="index.html" data-nav="home" class="active">Home</a>
+      <a href="release.html" data-nav="release">Photo Release</a>
+      <a href="builder.html" data-nav="builder">Create Your Cards</a>
     </nav>
   </div>
 </header>
 
-<section id="home" class="hero">
+<section class="hero">
   <img src="assets/logo.png" alt="National Pour Club Nashville emblem">
   <div class="eyebrow">Est. 2026 · Series 1</div>
-  <h1>Your bartenders. Their cards. Collect them all.</h1>
-  <p class="lede">National Pour Club turns the people behind the bar into collectible trading cards — photo on the front, their two signature pours as attacks, and the club emblem on every back. A bartender who works two bars gets a different card at each one, so the chase follows the person.</p>
+  <h1>NATIONAL POUR CLUB</h1>
+  <p class="lede">Your bartenders. Their cards. Collect them all. National Pour Club turns the people behind the bar into collectible trading cards — photo on the front, their two signature pours as attacks, and the club emblem on every back. A bartender who works two bars gets a different card at each one, so the chase follows the person.</p>
   <div class="cta">
-    <a class="btn" href="#builder">Build a bar roster</a>
-    <a class="btn alt" href="#release">Bartender photo release</a>
+    <a class="btn" href="release.html">Photo Release</a>
+    <a class="btn alt" href="builder.html">Create Your Cards</a>
   </div>
   <div class="grid">
     <div class="tile"><div class="num">STEP 1</div><h3>Approve the release</h3><p>Each bartender reads the plain-language photo and likeness release, fills in their card info, and approves it — typed name, checkbox, and an optional drawn signature.</p></div>
@@ -35,123 +35,9 @@
   </div>
 </section>
 
-<section id="release">
-  <div class="eyebrow">For bartenders</div>
-  <h2>Photo &amp; likeness release</h2>
-  <p class="lede" style="margin-left:0">One form per bartender, per bar. Fill this in, read the contract, approve it, then download your signed copy and email it to the club.</p>
-  <div class="split">
-    <form class="panel" id="releaseForm">
-      <h3>Your card info</h3>
-      <label for="rName">Name on card</label><input id="rName" autocomplete="name" placeholder="e.g. Eric Simmons">
-      <label for="rBar">Bar</label><input id="rBar" placeholder="e.g. The Rusty Nail">
-      <div class="row">
-        <div><label for="rRole">Role</label><input id="rRole" value="Bartender"></div>
-        <div><label for="rEst">Est. year</label><input id="rEst" inputmode="numeric" placeholder="Year you started"></div>
-      </div>
-      <label for="rDrink1">Signature drink #1</label><input id="rDrink1">
-      <label for="rDrink2">Signature drink #2</label><input id="rDrink2">
-      <label for="rArrangement">Free packs / cut / other arrangement</label><input id="rArrangement" value="none">
-      <label for="rContact">Phone or email for proofs / questions</label><input id="rContact" autocomplete="email">
-      <div class="row">
-        <div><label for="rPrinted">Printed name (type to sign)</label><input id="rPrinted" autocomplete="name"></div>
-        <div><label for="rDate">Date</label><input id="rDate" type="date"></div>
-      </div>
-      <label>Draw your signature (optional)</label>
-      <canvas id="sigpad" width="700" height="340" aria-label="Signature pad"></canvas>
-      <button type="button" class="alt" id="clearSig">Clear signature</button>
-      <div class="check"><input type="checkbox" id="rApprove"><span>I have read the contract on this page and I approve it. Typing my printed name and checking this box is my approval, with or without a drawn signature.</span></div>
-      <button type="button" id="downloadRelease">Download my signed copy (.json)</button>
-      <button type="button" class="alt" id="emailRelease">Email my signed copy to the club</button>
-      <p class="note">Your signed copy is one file holding your info, approval time, contract version, and drawn signature if you added one. Browsers can't attach files to email automatically, so download the file first, then attach it to the email before sending.</p>
-      <p class="status" id="releaseStatus" aria-live="polite"></p>
-    </form>
-    <div class="panel">
-      <div class="contract" id="contractText">
-        <h3>National Pour Club — Bartender Photo &amp; Likeness Release</h3>
-        <p><em>One form per bartender, per bar. Keep a signed copy.</em></p>
-        <p>I give Eric Simmons / National Pour Club permission to use the photo I provide, along with my name, bar, role, Est. year, and signature drinks listed in this form, to:</p>
-        <ol>
-          <li>Design, print, and sell collectible trading cards featuring me, including in multi-card packs sold at bars and through National Pour Club channels;</li>
-          <li>Show my card in promotion for the cards — social media, the National Pour Club website, in-bar displays, and pack packaging;</li>
-          <li>Crop, resize, and lightly edit my photo for card layout (no edits that change how I look or put me in a false situation).</li>
-        </ol>
-        <h3>Terms</h3>
-        <p><strong>Payment:</strong> I understand I am not being paid for this permission unless a separate written agreement says otherwise. Any free packs, cut, or other arrangement is whatever I entered in the arrangement field on this form.</p>
-        <p><strong>How long:</strong> This permission covers cards printed while it is in effect. I can revoke it in writing (email is fine) at any time; revocation stops <em>future</em> printings, but cards already printed or sold stay out there.</p>
-        <p><strong>One bar, one card:</strong> This form covers my card for the bar named in this form. A card at another bar needs its own form.</p>
-        <p><strong>My photo:</strong> The photo I provide is mine to share, and I am over 18.</p>
-        <p><strong>No endorsement games:</strong> My card does not mean I endorse any product beyond the bar and drinks listed in this form.</p>
-        <p class="note">Contract version NPC-RELEASE-2026-12-26-v1. Plain-language model contract prepared for National Pour Club.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="builder">
-  <div class="eyebrow">For bars</div>
-  <h2>Create your cards</h2>
-  <p class="lede" style="margin-left:0">Build the whole staff stack, not one bartender at a time. Add everyone, click a name to edit their card, then download one roster file for the order.</p>
-  <div class="split">
-    <form class="panel" id="builderForm">
-      <h3>Staff roster</h3>
-      <div class="rosterbar" id="rosterList"></div>
-      <div class="row">
-        <div><button type="button" class="alt" id="addBartender">+ Add bartender</button></div>
-        <div><button type="button" class="danger" id="removeBartender">Remove selected</button></div>
-      </div>
-      <label for="name">Name on card</label><input id="name">
-      <div class="row">
-        <div><label for="role">Role</label><input id="role"></div>
-        <div><label for="est">Est. year</label><input id="est" inputmode="numeric"></div>
-      </div>
-      <label for="bar">Bar</label><input id="bar">
-      <div class="row">
-        <div><label for="num">Card no.</label><input id="num"></div>
-        <div><label for="rarity">Rarity</label><select id="rarity"><option>ROOKIE CARD</option><option>COMMON</option><option>LEGEND</option><option>HOLOGRAPHIC</option></select></div>
-      </div>
-      <label for="d1">Signature drink #1</label><input id="d1">
-      <div class="row">
-        <div><label for="p1">Power</label><input id="p1" type="number" min="0" max="999"></div>
-        <div><label for="f1">Flavor line</label><input id="f1"></div>
-      </div>
-      <label for="d2">Signature drink #2</label><input id="d2">
-      <div class="row">
-        <div><label for="p2">Power</label><input id="p2" type="number" min="0" max="999"></div>
-        <div><label for="f2">Flavor line</label><input id="f2"></div>
-      </div>
-      <label for="photo">Bartender photo</label><input id="photo" type="file" accept="image/*">
-      <button type="button" id="saveRoster">Download roster file (.json)</button>
-      <label for="loadRoster">Reorder? Load your roster file</label><input id="loadRoster" type="file" accept=".json,application/json">
-      <button type="button" class="alt" id="orderRoster">Email roster order to the club</button>
-      <p class="note">The roster file holds every bartender's info and photo in one file. Keep it. Reordering is just loading it back in. Nothing is stored on a server. Browsers can't attach files to email automatically, so download the roster first, then attach it before sending.</p>
-      <p class="status" id="builderStatus" aria-live="polite"></p>
-    </form>
-    <div>
-      <div class="cards">
-        <div class="card"><div class="inner">
-          <img class="photo" id="cphoto" src="assets/eric.png" alt="Bartender card photo preview"><div class="badge" id="cnum">001</div>
-          <div class="name" id="cname"></div>
-          <div class="sub"><span id="cest"></span><span id="csub" style="float:none;color:var(--gold)"></span></div>
-          <hr><div class="lab">SIGNATURE POURS</div>
-          <div class="drink"><span id="cd1"></span><b id="cp1"></b></div><div class="flavor" id="cf1"></div>
-          <div class="drink"><span id="cd2"></span><b id="cp2"></b></div><div class="flavor" id="cf2"></div>
-          <div class="foot"><span id="cfoot"></span><b>2027</b></div>
-        </div></div>
-        <div class="card"><div class="inner back">
-          <img src="assets/logo.png" alt="National Pour Club card back emblem"><div class="lab">EST. 2026 - SERIES 1</div>
-          <div style="margin-top:8px;font-style:italic;color:var(--muted)">Collect them all.</div>
-        </div></div>
-      </div>
-      <p class="note" style="text-align:center;margin-top:16px">Live preview of the selected bartender. Front on the left, shared club back on the right.</p>
-    </div>
-  </div>
-</section>
-
 <footer>National Pour Club · Est. 2026 · Collect them all.</footer>
 
 <script src="js/config.js"></script>
 <script src="js/main.js"></script>
-<script src="js/release.js"></script>
-<script src="js/builder.js"></script>
 </body>
 </html>

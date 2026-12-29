@@ -6,12 +6,12 @@ function blankBartender(n) {
     drinks: [{name: "", power: 50, flavor: ""}, {name: "", power: 50, flavor: ""}], photo: null};
 }
 let roster = [{
-  name: "ERIC SIMMONS", role: "BARTENDER", est: "2026", bar: "THE RUSTY NAIL", num: "001", rarity: "ROOKIE CARD",
+  name: "NAME HERE", role: "BARTENDER", est: "2026", bar: "YOUR BAR NAME", num: "001", rarity: "COMMON",
   drinks: [
-    {name: "Rumpel Espresso Martini", power: 100, flavor: "Mint, caffeine, and poor decisions."},
-    {name: "Lemon Drop", power: 60, flavor: "Bright, sweet, sneaks up on you."}
+    {name: "Signature Drink One", power: 80, flavor: "Your first signature pour."},
+    {name: "Signature Drink Two", power: 60, flavor: "Your second signature pour."}
   ],
-  photo: null, examplePhoto: "assets/eric.png"
+  photo: null
 }];
 let selected = 0;
 const fields = ["name", "role", "est", "bar", "num", "rarity"];
@@ -53,7 +53,7 @@ function renderPreview() {
   $("cd1").textContent = b.drinks[0].name; $("cp1").textContent = b.drinks[0].power; $("cf1").textContent = b.drinks[0].flavor;
   $("cd2").textContent = b.drinks[1].name; $("cp2").textContent = b.drinks[1].power; $("cf2").textContent = b.drinks[1].flavor;
   $("cfoot").textContent = "Series 1 - No. " + b.num + " - " + b.rarity;
-  $("cphoto").src = b.photo || b.examplePhoto || "assets/logo.png";
+  $("cphoto").src = b.photo || "assets/logo.png";
 }
 function renderAll() { renderRosterList(); renderPreview(); }
 ["name","role","est","bar","num","rarity","d1","p1","f1","d2","p2","f2"].forEach(id =>
@@ -88,7 +88,6 @@ $("photo").addEventListener("change", e => {
       c.width = Math.round(img.width * scale); c.height = Math.round(img.height * scale);
       c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
       current().photo = c.toDataURL("image/jpeg", 0.88);
-      delete current().examplePhoto;
       renderPreview();
       $("builderStatus").textContent = "Photo added for " + (current().name || "selected bartender") + " and resized for the roster file.";
     };
@@ -109,6 +108,10 @@ function rosterFile() {
     }))
   };
 }
+function invalidYears(data) {
+  return data.bartenders.filter(b => !isValidYear(b.est))
+    .map(b => (b.name || "a bartender") + " needs a 4-digit Est. year");
+}
 function rosterWarnings(data) {
   const warnings = [];
   data.bartenders.forEach((b, i) => {
@@ -119,6 +122,8 @@ function rosterWarnings(data) {
 }
 $("saveRoster").onclick = () => {
   const data = rosterFile(), warnings = rosterWarnings(data);
+  const badYears = invalidYears(data);
+  if (badYears.length) { $("builderStatus").textContent = "Fix the Est. year first: " + badYears.join("; ") + "."; return; }
   const barName = data.bartenders[0] && data.bartenders[0].bar;
   downloadJSON(slug(barName) + "-npc-roster.json", data);
   $("builderStatus").textContent = "Roster downloaded: " + data.bartenders.length + " bartender(s) in one file." +
@@ -134,7 +139,7 @@ $("loadRoster").addEventListener("change", e => {
     else if (d.name) list = [d]; /* old single-card file */
     if (!list || !list.length) throw new Error("No bartenders found in that file.");
     roster = list.map((b, i) => ({
-      name: b.name || "", role: b.role || "BARTENDER", est: b.est || "", bar: b.bar || "",
+      name: b.name || "", role: b.role || "BARTENDER", est: String(b.est || "").replace(/\D/g, "").slice(0, 4), bar: b.bar || "",
       num: b.num || String(i + 1).padStart(3, "0"), rarity: b.rarity || "COMMON",
       drinks: [
         {name: (b.drinks && b.drinks[0] && b.drinks[0].name) || "", power: (b.drinks && b.drinks[0] && b.drinks[0].power) || 0, flavor: (b.drinks && b.drinks[0] && b.drinks[0].flavor) || ""},
@@ -149,19 +154,15 @@ $("loadRoster").addEventListener("change", e => {
 });
 $("orderRoster").onclick = () => {
   const data = rosterFile(), warnings = rosterWarnings(data);
+  const badYears = invalidYears(data);
+  if (badYears.length) { $("builderStatus").textContent = "Fix the Est. year first: " + badYears.join("; ") + "."; return; }
   const barName = (data.bartenders[0] && data.bartenders[0].bar) || "our bar";
   const names = data.bartenders.map(b => "- " + (b.num || "?") + " " + (b.name || "(unnamed)") + " (" + b.rarity + ")").join("\n");
-  mailto("NPC roster order - " + barName + " (" + data.bartenders.length + " bartenders)",
+  emailClub("NPC roster order - " + barName + " (" + data.bartenders.length + " bartenders)",
     "Hi National Pour Club,\n\nHere is our full staff roster for " + barName + ":\n\n" + names +
     "\n\nIMPORTANT: attach the downloaded roster .json file to this email before sending. It holds every bartender's info and photo.\n" +
     (warnings.length ? "\nNote: " + warnings.join("; ") + ".\n" : ""));
 };
-/* Embed Eric's example photo into the roster when served over http(s),
-   so the preloaded example downloads complete. Harmless if it fails. */
-fetch("assets/eric.png").then(r => r.ok ? r.blob() : Promise.reject()).then(blob => {
-  const reader = new FileReader();
-  reader.onload = () => { if (roster[0] && !roster[0].photo) { roster[0].photo = reader.result; renderPreview(); } };
-  reader.readAsDataURL(blob);
-}).catch(() => {});
+restrictYearInput($("est"));
 syncFormFromCurrent();
 renderAll();

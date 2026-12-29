@@ -19,6 +19,7 @@ pad.addEventListener("pointermove", e => {
 $("clearSig").onclick = () => { pctx.clearRect(0, 0, pad.width, pad.height); hasSignature = false; $("releaseStatus").textContent = "Signature cleared. Typed name + checkbox approval still works."; };
 
 /* ---------- release ---------- */
+restrictYearInput($("rEst"));
 $("rDate").value = new Date().toISOString().slice(0, 10);
 function releaseData() {
   return {
@@ -47,6 +48,7 @@ function validRelease(d) {
   if (!d.printedName) missing.push("printed name");
   if (!d.date) missing.push("date");
   if (!d.approved) missing.push("approval checkbox");
+  if (d.estYear && !isValidYear(d.estYear)) missing.push("a 4-digit Est. year");
   return missing;
 }
 $("downloadRelease").onclick = () => {
@@ -58,6 +60,6 @@ $("downloadRelease").onclick = () => {
 $("emailRelease").onclick = () => {
   const d = releaseData(), missing = validRelease(d);
   if (missing.length) { $("releaseStatus").textContent = "Almost there — still need: " + missing.join(", ") + "."; return; }
-  mailto("NPC photo release - " + d.printedName + " (" + d.bar + ")",
+  emailClub("NPC photo release - " + d.printedName + " (" + d.bar + ")",
     "Hi National Pour Club,\n\nI approved the bartender photo & likeness release for " + d.nameOnCard + " at " + d.bar + ".\n\nIMPORTANT: attach my downloaded signed-copy .json file to this email before sending. It holds my info, approval, and signature.\n\nPrinted name: " + d.printedName + "\nDate: " + d.date + "\nContact: " + d.contact + "\n");
 };
