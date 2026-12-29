@@ -53,7 +53,7 @@ function renderPreview() {
   $("cd1").textContent = b.drinks[0].name; $("cp1").textContent = b.drinks[0].power; $("cf1").textContent = b.drinks[0].flavor;
   $("cd2").textContent = b.drinks[1].name; $("cp2").textContent = b.drinks[1].power; $("cf2").textContent = b.drinks[1].flavor;
   $("cfoot").textContent = "Series 1 - No. " + b.num + " - " + b.rarity;
-  $("cphoto").src = b.photo || "assets/logo.png";
+  $("cphoto").src = b.photo || "assets/logo-transparent.png";
 }
 function renderAll() { renderRosterList(); renderPreview(); }
 ["name","role","est","bar","num","rarity","d1","p1","f1","d2","p2","f2"].forEach(id =>

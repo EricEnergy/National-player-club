@@ -4,15 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Create Your Cards — National Pour Club</title>
-<meta name="description" content="Build your bar's full bartender card roster for National Pour Club.">
+<meta name="description" content="Build your bar's full bartender card roster for National Pour Club: photos, signature pours, live card preview, one roster file for the order.">
+<!-- SEO base URL: https://ericenergy.github.io/National-player-club/ — swap this base (canonical/OG/sitemap/robots) when the custom domain is bought. -->
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ericenergy.github.io/National-player-club/builder.html">
+<link rel="icon" type="image/png" href="assets/logo.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="National Pour Club">
+<meta property="og:title" content="Create Your Cards — National Pour Club">
+<meta property="og:description" content="Build your bar's full bartender card roster for National Pour Club: photos, signature pours, live card preview, one roster file for the order.">
+<meta property="og:url" content="https://ericenergy.github.io/National-player-club/builder.html">
+<meta property="og:image" content="https://ericenergy.github.io/National-player-club/assets/logo.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Create Your Cards — National Pour Club">
+<meta name="twitter:description" content="Build your bar's full bartender card roster for National Pour Club: photos, signature pours, live card preview, one roster file for the order.">
+<meta name="twitter:image" content="https://ericenergy.github.io/National-player-club/assets/logo.png">
 <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
 <header>
   <div class="nav">
-    <div class="brand">NATIONAL <span>POUR CLUB</span></div>
+    <a class="brand" href="index.html" aria-label="National Pour Club — home">NATIONAL <span>POUR CLUB</span></a>
     <nav aria-label="Main navigation">
-      <a href="index.html" data-nav="home">Home</a>
       <a href="release.html" data-nav="release">Photo Release</a>
       <a href="builder.html" data-nav="builder" class="active">Create Your Cards</a>
     </nav>
@@ -21,7 +34,7 @@
 
 <section id="builder">
   <div class="eyebrow">For bars</div>
-  <h2>Create your cards</h2>
+  <h1 class="page-title">Create your cards</h1>
   <p class="lede" style="margin-left:0">Build the whole staff stack, not one bartender at a time. Add everyone, click a name to edit their card, then download one roster file for the order.</p>
   <div class="split">
     <form class="panel" id="builderForm">
@@ -61,7 +74,7 @@
     <div>
       <div class="cards">
         <div class="card"><div class="inner">
-          <img class="photo" id="cphoto" src="assets/logo.png" alt="Bartender card photo preview"><div class="badge" id="cnum">001</div>
+          <img class="photo" id="cphoto" src="assets/logo-transparent.png" alt="Bartender card photo preview"><div class="badge" id="cnum">001</div>
           <div class="name" id="cname"></div>
           <div class="sub"><span id="cest"></span><span id="csub" style="float:none;color:var(--gold)"></span></div>
           <hr><div class="lab">SIGNATURE POURS</div>
@@ -70,7 +83,7 @@
           <div class="foot"><span id="cfoot"></span><b>2027</b></div>
         </div></div>
         <div class="card"><div class="inner back">
-          <img src="assets/logo.png" alt="National Pour Club card back emblem"><div class="lab">EST. 2026 - SERIES 1</div>
+          <img src="assets/logo-transparent.png" alt="National Pour Club card back emblem"><div class="lab">EST. 2026 - SERIES 1</div>
           <div style="margin-top:8px;font-style:italic;color:var(--muted)">Collect them all.</div>
         </div></div>
       </div>

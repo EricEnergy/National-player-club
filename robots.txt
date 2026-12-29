@@ -1,0 +1,5 @@
+# Swap base URL when custom domain is bought.
+User-agent: *
+Allow: /
+
+Sitemap: https://ericenergy.github.io/National-player-club/sitemap.xml
